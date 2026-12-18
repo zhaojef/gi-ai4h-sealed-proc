@@ -1,0 +1,1 @@
+{"submissionId": "sub-net", "taskId": "idrid-dr-grading", "route": {"id": "sealed-proc", "version": "1.0.0"}, "model": {"path": "variants/net", "digest": "sha256:0e15162a30472ddc2283fed5b2e37df338459922093c6fc338182c25d2100d5e"}, "timeoutSeconds": 30, "callbackUrl": "http://127.0.0.1/callback", "deadline": "2026-12-18T23:59:59Z", "task": {"input": "task/input"}}

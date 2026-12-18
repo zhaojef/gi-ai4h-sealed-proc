@@ -1,0 +1,65 @@
+# AppArmor profile: oci-sealed (custom, stricter than docker-default)
+# Load on the host:  sudo apparmor_parser -r /etc/apparmor.d/oci-sealed
+# Reference with:    docker run --security-opt apparmor=oci-sealed ...
+
+#include <tunables/global>
+
+profile oci-sealed flags=(attach_disconnected,mediate_deleted) {
+
+  # ---- filesystem: read-only everywhere except /output --------------
+  deny mount,
+  deny umount2,
+  deny pivot_root,
+
+  # The image's own filesystem is read-only (mounted ro); /input ro; /output rw.
+  /input/** r,
+  /output/** rwk,
+  /tmp/** rwkl,
+  /dev/null rw,
+  /dev/zero rw,
+  /dev/random r,
+  /dev/urandom r,
+  /dev/full rw,
+
+  # Runtime libraries are readable; nothing else under the host is.
+  /lib/** r,
+  /lib64/** r,
+  /usr/** r,
+  /etc/ld.so.cache r,
+  /etc/ld.so.preload r,
+  /etc/passwd r,
+  /etc/group r,
+  /etc/hosts r,
+  /etc/hostname r,
+  /etc/resolv.conf r,
+
+  # ---- deny host secrets and configuration --------------------------
+  deny /etc/shadow r,
+  deny /etc/ssl/private/** r,
+  deny /root/** r,
+  deny /home/** r,
+
+  # ---- process ------------------------------------------------------
+  deny ptrace,
+  deny ptrace (read),
+  deny ptrace (trace),
+
+  # ---- network: nothing (redundant with --network none, kept as belt+braces)
+  deny network inet,
+  deny network inet6,
+  deny network unix,
+  deny network raw,
+
+  # ---- capabilities: none (redundant with --cap-drop ALL)
+  deny capability,
+
+  # ---- kernel interfaces -------------------------------------------
+  deny /proc/sys/kernel/** w,
+  deny /proc/sysrq-trigger rw,
+  deny /sys/kernel/debug/** rw,
+  deny /sys/kernel/tracing/** rw,
+
+  # ---- the run's own scratch ---------------------------------------
+  /run/** rw,
+
+}

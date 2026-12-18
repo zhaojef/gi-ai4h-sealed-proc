@@ -1,0 +1,1 @@
+{"submissionId": "mem50", "taskId": "idrid-dr-grading", "route": {"id": "sealed-proc", "version": "1.0.0"}, "model": {"path": "probes/mem", "digest": "sha256:f266c975cd8ea898f17e42687d334674e2827b00b03c6e2f250aa9e9e889e97f"}, "timeoutSeconds": 20, "callbackUrl": "http://127.0.0.1/callback", "deadline": "2026-12-18T23:59:59Z", "task": {"input": "task/input"}}

@@ -1,0 +1,26 @@
+{
+  "defaultAction": "SCMP_ACT_ERRNO",
+  "defaultErrnoRet": 1,
+  "archMap": [
+    { "architecture": "SCMP_ARCH_X86_64", "subArchitectures": ["SCMP_ARCH_X86", "SCMP_ARCH_X32"] },
+    { "architecture": "SCMP_ARCH_AARCH64", "subArchitectures": ["SCMP_ARCH_ARM"] }
+  ],
+  "syscalls": [
+    { "names": ["read","write","close","lseek","pread64","pwrite64","readv","writev"], "action": "SCMP_ACT_ALLOW" },
+    { "names": ["open","openat","creat","stat","lstat","fstat","newfstatat","statx","access","faccessat","faccessat2","readlink","readlinkat"], "action": "SCMP_ACT_ALLOW" },
+    { "names": ["getdents","getdents64","getcwd","chdir","fchdir","chmod","fchmod","fchmodat","chown","fchown","fchownat","lchown","umask","mknod","mknodat"], "action": "SCMP_ACT_ALLOW" },
+    { "names": ["mmap","mprotect","munmap","brk","mremap","msync","mincore","madvise","mlock","mlock2","munlock","mlockall","munlockall"], "action": "SCMP_ACT_ALLOW" },
+    { "names": ["rt_sigaction","rt_sigprocmask","rt_sigreturn","sigaltstack","rt_sigpending","rt_sigsuspend","rt_sigtimedwait","kill","tkill","tgkill"], "action": "SCMP_ACT_ALLOW" },
+    { "names": ["futex","set_robust_list","get_robust_list","sched_yield","sched_getaffinity","sched_setaffinity","sched_getparam","sched_getscheduler","sched_setscheduler","sched_get_priority_max","sched_get_priority_min","sched_rr_get_interval"], "action": "SCMP_ACT_ALLOW" },
+    { "names": ["nanosleep","clock_nanosleep","clock_gettime","clock_getres","clock_settime","gettimeofday","time","times"], "action": "SCMP_ACT_ALLOW" },
+    { "names": ["getpid","gettid","getppid","getuid","geteuid","getgid","getegid","getgroups","setgroups","getresuid","getresgid","getpgid","getpgrp","getsid","setsid","setpgid"], "action": "SCMP_ACT_ALLOW" },
+    { "names": ["uname","gethostname","sethostname","getrlimit","setrlimit","prlimit64","getrusage","sysinfo","getrandom","getcpu","membarrier","rseq"], "action": "SCMP_ACT_ALLOW" },
+    { "names": ["exit","exit_group","wait4","waitid","clone","clone3","execve","execveat","vfork","fork","arch_prctl"], "action": "SCMP_ACT_ALLOW" },
+    { "names": ["set_tid_address","set_tls","set_robust_list","prctl","capget","capset"], "action": "SCMP_ACT_ALLOW" },
+    { "names": ["ioctl","fcntl","flock","sync","fsync","fdatasync","fstatfs","statfs","ftruncate","truncate","fallocate","sendfile","copy_file_range","splice","tee"], "action": "SCMP_ACT_ALLOW" },
+    { "names": ["pipe","pipe2","dup","dup2","dup3","epoll_create","epoll_create1","epoll_ctl","epoll_wait","epoll_pwait","eventfd","eventfd2","poll","ppoll","select","pselect6","inotify_init","inotify_init1","inotify_add_watch","inotify_rm_watch"], "action": "SCMP_ACT_ALLOW" },
+    { "names": ["socket","socketpair","bind","listen","accept","accept4","connect","getsockname","getpeername","setsockopt","getsockopt","recvfrom","recvmsg","recvmmsg","sendto","sendmsg","sendmmsg","shutdown","socketcall"], "action": "SCMP_ACT_ALLOW" },
+    { "names": ["shmget","shmat","shmdt","shmctl","semget","semop","semctl","msgget","msgsnd","msgrcv","msgctl"], "action": "SCMP_ACT_ALLOW" },
+    { "names": ["setpriority","getpriority","nice","personality","syslog","acct","quotactl"], "action": "SCMP_ACT_ALLOW" }
+  ]
+}

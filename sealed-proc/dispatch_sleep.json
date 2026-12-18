@@ -1,0 +1,1 @@
+{"submissionId": "sub-sleep", "taskId": "idrid-dr-grading", "route": {"id": "sealed-proc", "version": "1.0.0"}, "model": {"path": "variants/sleep", "digest": "sha256:f54418a595b2f39b6bc1528a15deda84030fd6dff4b18ab3c415568b6079df89"}, "timeoutSeconds": 5, "callbackUrl": "http://127.0.0.1/callback", "deadline": "2026-12-18T23:59:59Z", "task": {"input": "task/input"}}

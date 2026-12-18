@@ -1,0 +1,20 @@
+[project]
+name = "oci-sealed-eval"
+version = "1.0.0"
+description = "Hardened sealed-execution route for the GI-AI4H Benchmarking Challenge (Track A)"
+requires-python = ">=3.10"
+license = { text = "BSD-3-Clause" }
+dependencies = [
+  "docker>=7.0",
+  "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = [
+  "requires_docker: needs a Docker daemon (skipped loudly when absent)",
+]
